@@ -10,9 +10,15 @@ function Services() {
 
   // Search and Category Filter
   const filteredServices = services.filter((service) => {
-    const matchesSearch = service.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+const matchesSearch =
+  service.name.toLowerCase().includes(search.toLowerCase()) ||
+  service.businessName.toLowerCase().includes(search.toLowerCase()) ||
+  String(service.businessId).includes(search) ||
+  service.category.toLowerCase().includes(search.toLowerCase()) ||
+  service.description.toLowerCase().includes(search.toLowerCase()) ||
+  service.duration.toLowerCase().includes(search.toLowerCase()) ||
+  String(service.price).includes(search) ||
+  service.hours.toLowerCase().includes(search.toLowerCase());
 
     const matchesCategory =
       category === "All" || service.category === category;
@@ -48,6 +54,10 @@ function Services() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
+
+      <button onClick={() => setSearch("")}>
+  Clear Search
+</button>
 
       <select
         value={category}
@@ -88,8 +98,16 @@ function Services() {
             </div>
           ))
         ) : (
-          <p>No services found!</p>
-        )}
+<div className="no-results">
+  <h3>No Services Found!</h3>
+  <p>Try another service name, business name or category.</p>
+  <button onClick={() => {
+    setSearch("");
+    setCategory("All");
+  }}>
+    Reset Filters
+  </button>
+</div>        )}
       </div>
     </div>
   );
