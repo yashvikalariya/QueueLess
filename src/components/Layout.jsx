@@ -1,4 +1,6 @@
+
 import Sidebar from "./Sidebar";
+import { Outlet } from "react-router-dom";
 
 function Layout({ children }) {
   return (
@@ -6,7 +8,7 @@ function Layout({ children }) {
       <Sidebar />
 
       <div className="page-content">
-        {children}
+        {children || <Outlet />}
       </div>
     </div>
   );
