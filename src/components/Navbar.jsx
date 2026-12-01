@@ -1,7 +1,7 @@
 
 function Navbar() {
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="logo">
         QueueLess
       </div>

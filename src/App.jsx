@@ -3,7 +3,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Button from "./components/Button";
 import ServiceCard from "./components/Servicecard";
-import Sidebar from "./components/Sidebar";
 import Layout from "./components/Layout";
 import "./App.css";
 
@@ -11,6 +10,7 @@ function App() {
   return (
     <>
       <Navbar />
+      
 
       <main className="main-content">
 <Layout>
