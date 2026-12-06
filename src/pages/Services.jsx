@@ -95,7 +95,10 @@ const matchesSearch =
               <Link to={`/services/${service.id}`}>
                 View Details
               </Link>
-            </div>
+
+<Link to={`/appointment?service=${service.id}`}>
+  Book Appointment
+</Link>            </div>
           ))
         ) : (
 <div className="no-results">
