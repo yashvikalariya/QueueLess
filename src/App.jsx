@@ -9,6 +9,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Services from "./pages/Services";
 import ServiceDetails from "./pages/ServiceDetails";
 import NotFound from "./pages/NotFound";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
 
 function App() {
   return (
@@ -71,6 +73,8 @@ function App() {
   <Route path="/services" element={<Services />} />
   <Route path="/services/:id" element={<ServiceDetails />} />
 </Route>        <Route path="*" element={<NotFound />} />
+<Route path="/register" element={<Register />} />
+<Route path="/login" element={<Login />} />
       </Routes>
 
       <Footer />
