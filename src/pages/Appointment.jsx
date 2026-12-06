@@ -2,6 +2,7 @@
 import { useState } from "react";
 import services from "../data/services";
 import { useSearchParams } from "react-router-dom";
+import { supabase } from "../lib/supabase";
 
 const today = new Date().toISOString().split("T")[0];
 
@@ -13,21 +14,46 @@ function Appointment() {
 const selectedService = searchParams.get("service") || "";
 
 const [service, setService] = useState(selectedService);
-  const handleBooking = (e) => {
-    e.preventDefault();
-    if (!service || !date || !time) {
-  alert("Please fill all appointment details!");
-  return;
+
+const handleBooking = async (e) => {
+  e.preventDefault();
+
+  if (!service || !date || !time) {
+    alert("Please fill all appointment details!");
+    return;
+  }
+
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    alert("Please login before booking an appointment.");
+    return;
+  }
+
+  const { error } = await supabase
+    .from("appointments")
+    .insert([
+      {
+        user_id: user.id,
+        service_id: Number(service),
+        appointment_date: date,
+        appointment_time: time,
+      },
+    ]);
+
+  if (error) {
+    alert(error.message);
+} else {
+  alert("Appointment booked successfully!");
+
+  setService("");
+  setDate("");
+  setTime("");
 }
-
-const selectedServiceName = services.find(
-  (item) => String(item.id) === service
-)?.name;
-
-alert(
-  `Appointment booking submitted!\nService: ${selectedServiceName}\nDate: ${date}\nTime: ${time}`
-);    
-  };
+};
 
   return (
     <div className="appointment-page">

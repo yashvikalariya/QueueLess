@@ -661,3 +661,54 @@
     padding: 20px;
   }
 }
+
+/* Day 7 - My Appointments */
+
+.appointments-page {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 25px;
+}
+
+.appointments-page h1 {
+  color: #134e4a;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.appointment-card {
+  background: #ffffff;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #0d9488;
+}
+
+.appointment-card h3 {
+  color: #0d9488;
+  margin-bottom: 15px;
+}
+
+.appointment-card p {
+  color: #475569;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .appointments-page {
+    margin: 25px auto;
+    padding: 15px;
+  }
+}
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}

@@ -13,6 +13,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import Appointment from "./pages/Appointment";
+import MyAppointments from "./pages/MyAppointments";
 
 function App() {
   return (
@@ -79,6 +80,10 @@ function App() {
 <Route path="/login" element={<Login />} />
 <Route path="/profile" element={<Profile />} />
 <Route path="/appointment" element={<Appointment />} />
+<Route
+  path="/my-appointments"
+  element={<MyAppointments />}
+/>
       </Routes>
 
       <Footer />

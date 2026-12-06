@@ -41,6 +41,7 @@ function Navbar() {
         <Link to="/">Home</Link>
         <Link to="/services">Services</Link>
         <Link to="/profile">Profile</Link>
+        <Link to="/my-appointments">My Appointments</Link>
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
       </div>
