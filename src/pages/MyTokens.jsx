@@ -7,6 +7,7 @@ function MyTokens() {
   const [tokens, setTokens] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [queuePositions, setQueuePositions] = useState([]);
 
   useEffect(() => {
     const getTokens = async () => {
@@ -33,12 +34,20 @@ function MyTokens() {
   `)
   .order("created_at", { ascending: false });
 
-      if (error) {
-        setMessage(error.message);
-      } else {
-        setTokens(data || []);
-      }
+if (error) {
+  setMessage(error.message);
+} else {
+  setTokens(data || []);
 
+  const { data: positions, error: positionError } =
+    await supabase.rpc("get_my_queue_positions");
+
+  if (positionError) {
+    console.error(positionError.message);
+  } else {
+    setQueuePositions(positions || []);
+  }
+}
       setLoading(false);
     };
 
@@ -102,6 +111,25 @@ return () => {
     {token.status}
   </span>
 </p>
+{token.status === "waiting" && (
+  <>
+    <p>
+      Queue Position: {
+        queuePositions.find(
+          (position) => position.token_id === token.id
+        )?.queue_position ?? "Calculating..."
+      }
+    </p>
+
+    <p>
+      People Ahead: {
+        queuePositions.find(
+          (position) => position.token_id === token.id
+        )?.people_ahead ?? "Calculating..."
+      }
+    </p>
+  </>
+)}
           </div>
         ))
       )}
