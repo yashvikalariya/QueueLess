@@ -898,3 +898,24 @@
   font-size: 15px;
   font-weight: 600;
 }
+.call-next-btn {
+  background: #0d9488;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.3s ease;
+}
+
+.call-next-btn:hover {
+  background: #0f766e;
+  transform: translateY(-2px);
+}
+
+.call-next-btn:active {
+  transform: scale(0.97);
+}

@@ -49,8 +49,43 @@ const handleStatusChange = async (tokenId, newStatus) => {
 
   alert("Token status updated successfully!");
 };
+const handleNextToken = async () => {
+  const nextToken = [...tokens]
+    .filter((token) => token.status === "waiting")
+    .sort(
+      (a, b) =>
+        new Date(a.created_at) - new Date(b.created_at)
+    )[0];
 
+  if (!nextToken) {
+    alert("No waiting tokens available!");
+    return;
+  }
 
+  // Previous serving token becomes completed
+  const { error: completeError } = await supabase
+    .from("tokens")
+    .update({ status: "completed" })
+    .eq("status", "serving");
+
+  if (completeError) {
+    alert("Failed to complete previous token: " + completeError.message);
+    return;
+  }
+
+  // Next waiting token becomes serving
+  const { error: servingError } = await supabase
+    .from("tokens")
+    .update({ status: "serving" })
+    .eq("id", nextToken.id);
+
+  if (servingError) {
+    alert("Failed to call next token: " + servingError.message);
+    return;
+  }
+
+  alert("Next token called successfully!");
+};
 useEffect(() => {
   const getTokens = async () => {
     const { data, error } = await supabase
@@ -110,6 +145,12 @@ useEffect(() => {
   return (
     <div className="my-tokens-page">
       <h1>Admin - Manage Tokens</h1>
+      <button
+  type="button"className="call-next-btn"
+  onClick={handleNextToken}
+>
+  📢 Call Next Token
+</button>
       <div className="admin-search">
         <div className="admin-filter-buttons">
 <button
