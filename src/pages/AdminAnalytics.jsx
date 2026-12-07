@@ -1,0 +1,125 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
+
+function AdminAnalytics() {
+    const [totalAppointments, setTotalAppointments] = useState(0);
+const [totalTokens, setTotalTokens] = useState(0);
+const [completedTokens, setCompletedTokens] = useState(0);
+const [waitingTokens, setWaitingTokens] = useState(0);
+const [servingTokens, setServingTokens] = useState(0);
+const [loading, setLoading] = useState(true);
+const [dailyAppointments, setDailyAppointments] = useState([]);
+useEffect(() => {
+  const fetchAnalytics = async () => {
+    const [
+      appointments,
+      tokens,
+      completed,
+      waiting,
+      serving,
+    ] = await Promise.all([
+      supabase.from("appointments").select("*", { count: "exact", head: true }),
+      supabase.from("tokens").select("*", { count: "exact", head: true }),
+      supabase.from("tokens").select("*", { count: "exact", head: true }).eq("status", "completed"),
+      supabase.from("tokens").select("*", { count: "exact", head: true }).eq("status", "waiting"),
+      supabase.from("tokens").select("*", { count: "exact", head: true }).eq("status", "serving"),
+    ]);
+const { data: appointmentDates, error } = await supabase
+  .from("appointments")
+  .select("appointment_date")
+  .order("appointment_date", { ascending: true });
+
+if (error) {
+  console.error("Daily appointments error:", error.message);
+} else {
+  const groupedData = {};
+
+  appointmentDates.forEach((appointment) => {
+    const date = appointment.appointment_date;
+
+    groupedData[date] = (groupedData[date] || 0) + 1;
+  });
+
+  setDailyAppointments(
+    Object.entries(groupedData).map(([date, count]) => ({
+      date,
+      count,
+    }))
+  );
+}
+    setTotalAppointments(appointments.count || 0);
+    setTotalTokens(tokens.count || 0);
+    setCompletedTokens(completed.count || 0);
+    setWaitingTokens(waiting.count || 0);
+    setServingTokens(serving.count || 0);
+
+    setLoading(false);
+  };
+
+  fetchAnalytics();
+}, []);
+if (loading) {
+  return <p>Loading analytics...</p>;
+}
+  return (
+    <div className="my-tokens-page">
+      <h1>Admin Analytics Dashboard</h1>
+
+      <div className="admin-stats">
+        <div className="stat-card">
+<h3>Total Appointments</h3>
+<h2>{totalAppointments}</h2>        </div>
+
+        <div className="stat-card">
+          <h3>Total Tokens</h3>
+          <h2>{totalTokens}</h2>
+        </div>
+
+        <div className="stat-card completed-stat">
+          <h3>Completed Tokens</h3>
+          <h2>{completedTokens}</h2>
+        </div>
+
+        <div className="stat-card waiting-stat">
+          <h3>Waiting Tokens</h3>
+          <h2>{waitingTokens}</h2>
+        </div>
+
+        <div className="stat-card serving-stat">
+          <h3>Serving Tokens</h3>
+          <h2>{servingTokens}</h2>
+        </div>
+        
+      </div>
+      {dailyAppointments.length > 0 ? (
+  <div className="daily-chart">
+    {dailyAppointments.map((item) => {
+      const maxCount = Math.max(
+        ...dailyAppointments.map((data) => data.count),
+        1
+      );
+
+      return (
+        <div className="daily-chart-column" key={item.date}>
+          <span>{item.count}</span>
+
+          <div
+            className="daily-chart-bar"
+            style={{
+              height: `${(item.count / maxCount) * 180}px`,
+            }}
+          />
+
+          <small>{item.date}</small>
+        </div>
+      );
+    })}
+  </div>
+) : (
+  <p>No appointment data available.</p>
+)}
+    </div>
+  );
+}
+
+export default AdminAnalytics;

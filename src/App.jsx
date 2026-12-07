@@ -17,6 +17,7 @@ import MyAppointments from "./pages/MyAppointments";
 import MyTokens from "./pages/MyTokens";
 import AdminTokens from "./pages/AdminTokens";
 import AdminRoute from "./components/AdminRoute";
+import AdminAnalytics from "./pages/AdminAnalytics";
 
 function App() {
   return (
@@ -95,7 +96,16 @@ function App() {
       <AdminTokens />
     </AdminRoute>
   }
-/>      </Routes>
+/>
+<Route
+  path="/admin-analytics"
+  element={
+    <AdminRoute>
+      <AdminAnalytics />
+    </AdminRoute>
+  }
+/>
+      </Routes>
 
       <Footer />
     </BrowserRouter>

@@ -14,6 +14,9 @@ function Sidebar() {
   <li>
     <Link to="/services">🛍️ Services</Link>
   </li>
+  <li>
+  <Link to="/admin-analytics">📊 Admin Analytics</Link>
+</li>
 </ul>      </nav>
     </aside>
   );
