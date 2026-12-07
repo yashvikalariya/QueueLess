@@ -14,6 +14,8 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import Appointment from "./pages/Appointment";
 import MyAppointments from "./pages/MyAppointments";
+import MyTokens from "./pages/MyTokens";
+import AdminTokens from "./pages/AdminTokens";
 
 function App() {
   return (
@@ -84,6 +86,8 @@ function App() {
   path="/my-appointments"
   element={<MyAppointments />}
 />
+<Route path="/my-tokens" element={<MyTokens />} />
+<Route path="/admin-tokens" element={<AdminTokens />} />
       </Routes>
 
       <Footer />

@@ -33,16 +33,48 @@ const handleBooking = async (e) => {
     return;
   }
 
-  const { error } = await supabase
-    .from("appointments")
-    .insert([
-      {
-        user_id: user.id,
-        service_id: Number(service),
-        appointment_date: date,
-        appointment_time: time,
-      },
-    ]);
+  
+const { data: appointmentData, error } = await supabase
+  .from("appointments")
+  .insert([
+    {
+      user_id: user.id,
+      service_id: Number(service),
+      appointment_date: date,
+      appointment_time: time,
+    },
+  ])
+  .select()
+  .single();
+
+if (error) {
+  alert(error.message);
+  return;
+}
+
+const { data: tokenData, error: tokenError } = await supabase
+  .from("tokens")
+  .insert([
+    {
+      appointment_id: appointmentData.id,
+      user_id: user.id,
+    },
+  ])
+  .select()
+  .single();
+
+if (tokenError) {
+  alert("Appointment saved, but token generation failed: " + tokenError.message);
+  return;
+}
+
+alert(
+  `Appointment booked successfully!\nToken Number: ${tokenData.token_number}`
+);
+
+setService("");
+setDate("");
+setTime("");
 
   if (error) {
     alert(error.message);
