@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { jsPDF } from "jspdf";
+import services from "../data/services";
 
 function AdminAnalytics() {
     const [totalAppointments, setTotalAppointments] = useState(0);
@@ -11,6 +12,7 @@ const [servingTokens, setServingTokens] = useState(0);
 const [loading, setLoading] = useState(true);
 const [dailyAppointments, setDailyAppointments] = useState([]);
 const [monthlyAppointments, setMonthlyAppointments] = useState([]);
+const [serviceAppointments, setServiceAppointments] = useState([]);
 const [startDate, setStartDate] = useState("");
 const [endDate, setEndDate] = useState("");
 const downloadPDF = () => {
@@ -110,6 +112,34 @@ if (monthlyError) {
   setMonthlyAppointments(
     Object.entries(groupedMonths).map(([month, count]) => ({
       month,
+      count,
+    }))
+  );
+}
+const { data: serviceData, error: serviceError } =
+  await supabase
+    .from("appointments")
+    .select("service_id");
+
+if (serviceError) {
+  console.error("Service analytics error:", serviceError.message);
+} else {
+  const groupedServices = {};
+
+  serviceData.forEach((appointment) => {
+    const service = services.find(
+      (item) => item.id === appointment.service_id
+    );
+
+    const serviceName = service?.name || "Unknown Service";
+
+    groupedServices[serviceName] =
+      (groupedServices[serviceName] || 0) + 1;
+  });
+
+  setServiceAppointments(
+    Object.entries(groupedServices).map(([name, count]) => ({
+      name,
       count,
     }))
   );
@@ -245,6 +275,35 @@ if (loading) {
         
       );
     })}
+    <h2>Service-wise Appointment Statistics</h2>
+
+{serviceAppointments.length > 0 ? (
+  <div className="daily-chart">
+    {serviceAppointments.map((item) => {
+      const maxCount = Math.max(
+        ...serviceAppointments.map((data) => data.count),
+        1
+      );
+
+      return (
+        <div className="daily-chart-column" key={item.name}>
+          <span>{item.count}</span>
+
+          <div
+            className="daily-chart-bar"
+            style={{
+              height: `${(item.count / maxCount) * 180}px`,
+            }}
+          />
+
+          <small>{item.name}</small>
+        </div>
+      );
+    })}
+  </div>
+) : (
+  <p>No service appointment data available.</p>
+)}
   </div>
 ) : (
   <p>No appointment data available.</p>
