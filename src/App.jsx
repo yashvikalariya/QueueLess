@@ -18,6 +18,7 @@ import MyTokens from "./pages/MyTokens";
 import AdminTokens from "./pages/AdminTokens";
 import AdminRoute from "./components/AdminRoute";
 import AdminAnalytics from "./pages/AdminAnalytics";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
   return (
@@ -104,6 +105,10 @@ function App() {
       <AdminAnalytics />
     </AdminRoute>
   }
+/>
+<Route
+  path="/reset-password"
+  element={<ResetPassword />}
 />
       </Routes>
 

@@ -26,7 +26,26 @@ const navigate = useNavigate();
 }
     setLoading(false);
   };
+const handleForgotPassword = async () => {
+  if (!email) {
+    setMessage("Please enter your email address first.");
+    return;
+  }
 
+  setLoading(true);
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  });
+
+  if (error) {
+    setMessage(error.message);
+  } else {
+    setMessage("Password reset link sent! Please check your email.");
+  }
+
+  setLoading(false);
+};
   return (
     <div className="login-page">
       <h1>Login</h1>
@@ -51,6 +70,13 @@ const navigate = useNavigate();
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Login"}
         </button>
+        <button
+  type="button"
+  onClick={handleForgotPassword}
+  disabled={loading}
+>
+  Forgot Password?
+</button>
       </form>
 
       {message && <p>{message}</p>}
