@@ -16,6 +16,7 @@ const [serviceAppointments, setServiceAppointments] = useState([]);
 const [startDate, setStartDate] = useState("");
 const [endDate, setEndDate] = useState("");
 const [appointmentStatuses, setAppointmentStatuses] = useState([]);
+const [tokenStatuses, setTokenStatuses] = useState([]);
 const downloadPDF = () => {
   const doc = new jsPDF();
 
@@ -164,6 +165,30 @@ if (statusError) {
 
   setAppointmentStatuses(
     Object.entries(groupedStatuses).map(([status, count]) => ({
+      status,
+      count,
+    }))
+  );
+}
+const { data: tokenStatusData, error: tokenStatusError } =
+  await supabase
+    .from("tokens")
+    .select("status");
+
+if (tokenStatusError) {
+  console.error("Token status error:", tokenStatusError.message);
+} else {
+  const groupedTokenStatuses = {};
+
+  tokenStatusData.forEach((token) => {
+    const status = token.status || "waiting";
+
+    groupedTokenStatuses[status] =
+      (groupedTokenStatuses[status] || 0) + 1;
+  });
+
+  setTokenStatuses(
+    Object.entries(groupedTokenStatuses).map(([status, count]) => ({
       status,
       count,
     }))
@@ -350,6 +375,35 @@ if (loading) {
         </div>
       );
     })}
+    <h2>Token Status Statistics</h2>
+
+{tokenStatuses.length > 0 ? (
+  <div className="daily-chart">
+    {tokenStatuses.map((item) => {
+      const maxCount = Math.max(
+        ...tokenStatuses.map((data) => data.count),
+        1
+      );
+
+      return (
+        <div className="daily-chart-column" key={item.status}>
+          <span>{item.count}</span>
+
+          <div
+            className="daily-chart-bar"
+            style={{
+              height: `${(item.count / maxCount) * 180}px`,
+            }}
+          />
+
+          <small>{item.status}</small>
+        </div>
+      );
+    })}
+  </div>
+) : (
+  <p>No token status data available.</p>
+)}
   </div>
 ) : (
   <p>No appointment status data available.</p>
