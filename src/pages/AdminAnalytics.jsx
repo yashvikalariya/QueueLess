@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { jsPDF } from "jspdf";
 
 function AdminAnalytics() {
     const [totalAppointments, setTotalAppointments] = useState(0);
@@ -11,6 +12,24 @@ const [loading, setLoading] = useState(true);
 const [dailyAppointments, setDailyAppointments] = useState([]);
 const [startDate, setStartDate] = useState("");
 const [endDate, setEndDate] = useState("");
+const downloadPDF = () => {
+  const doc = new jsPDF();
+
+  doc.setFontSize(20);
+  doc.text("QueueLess Analytics Report", 20, 20);
+
+  doc.setFontSize(12);
+  doc.text(`Total Appointments: ${totalAppointments}`, 20, 40);
+  doc.text(`Total Tokens: ${totalTokens}`, 20, 50);
+  doc.text(`Completed Tokens: ${completedTokens}`, 20, 60);
+  doc.text(`Waiting Tokens: ${waitingTokens}`, 20, 70);
+  doc.text(`Serving Tokens: ${servingTokens}`, 20, 80);
+  doc.text(`Start Date: ${startDate || "All Dates"}`, 20, 95);
+doc.text(`End Date: ${endDate || "All Dates"}`, 20, 105);
+
+  doc.save("QueueLess-Analytics-Report.pdf");
+  
+};
 useEffect(() => {
   const fetchAnalytics = async () => {
     const [
@@ -84,6 +103,12 @@ if (loading) {
   return (
     <div className="my-tokens-page">
       <h1>Admin Analytics Dashboard</h1>
+      <button
+  type="button"
+  onClick={downloadPDF}
+>
+  📄 Download Analytics PDF
+</button>
       <div className="date-filter">
   <label>
     Start Date:
