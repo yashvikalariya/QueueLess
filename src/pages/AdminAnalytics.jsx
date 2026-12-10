@@ -10,6 +10,7 @@ const [waitingTokens, setWaitingTokens] = useState(0);
 const [servingTokens, setServingTokens] = useState(0);
 const [loading, setLoading] = useState(true);
 const [dailyAppointments, setDailyAppointments] = useState([]);
+const [monthlyAppointments, setMonthlyAppointments] = useState([]);
 const [startDate, setStartDate] = useState("");
 const [endDate, setEndDate] = useState("");
 const downloadPDF = () => {
@@ -85,6 +86,34 @@ if (error) {
       count,
     }))
   );
+  const { data: monthlyDates, error: monthlyError } =
+  await supabase
+    .from("appointments")
+    .select("appointment_date");
+
+if (monthlyError) {
+  console.error("Monthly appointments error:", monthlyError.message);
+} else {
+  const groupedMonths = {};
+
+  monthlyDates.forEach((appointment) => {
+    const date = new Date(appointment.appointment_date);
+    const month = date.toLocaleString("en-US", {
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
+    groupedMonths[month] = (groupedMonths[month] || 0) + 1;
+  });
+
+  setMonthlyAppointments(
+    Object.entries(groupedMonths).map(([month, count]) => ({
+      month,
+      count,
+    }))
+  );
+}
 }
     setTotalAppointments(appointments.count || 0);
     setTotalTokens(tokens.count || 0);
@@ -183,7 +212,37 @@ if (loading) {
           />
 
           <small>{item.date}</small>
+          <h2>Monthly Appointment Statistics</h2>
+
+{monthlyAppointments.length > 0 ? (
+  <div className="daily-chart">
+    {monthlyAppointments.map((item) => {
+      const maxCount = Math.max(
+        ...monthlyAppointments.map((data) => data.count),
+        1
+      );
+
+      return (
+        <div className="daily-chart-column" key={item.month}>
+          <span>{item.count}</span>
+
+          <div
+            className="daily-chart-bar"
+            style={{
+              height: `${(item.count / maxCount) * 180}px`,
+            }}
+          />
+
+          <small>{item.month}</small>
         </div>
+      );
+    })}
+  </div>
+) : (
+  <p>No monthly appointment data available.</p>
+)}
+        </div>
+        
       );
     })}
   </div>
