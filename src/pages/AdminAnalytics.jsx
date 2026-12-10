@@ -36,6 +36,31 @@ doc.text(`End Date: ${endDate || "All Dates"}`, 20, 105);
   doc.save("QueueLess-Analytics-Report.pdf");
   
 };
+const downloadCSV = () => {
+  const csvData = [
+    ["Analytics Report"],
+    ["Total Appointments", totalAppointments],
+    ["Total Tokens", totalTokens],
+    ["Completed Tokens", completedTokens],
+    ["Waiting Tokens", waitingTokens],
+    ["Serving Tokens", servingTokens],
+  ];
+
+  const csvContent = csvData
+    .map((row) => row.join(","))
+    .join("\n");
+
+  const blob = new Blob([csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "QueueLess-Analytics.csv";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+};
 useEffect(() => {
   const fetchAnalytics = async () => {
     const [
@@ -224,6 +249,9 @@ if (loading) {
   onClick={downloadPDF}
 >
   📄 Download Analytics PDF
+</button>
+<button type="button" onClick={downloadCSV}>
+  📊 Export Analytics CSV
 </button>
       <div className="date-filter">
   <label>
