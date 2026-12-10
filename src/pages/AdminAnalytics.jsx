@@ -15,6 +15,7 @@ const [monthlyAppointments, setMonthlyAppointments] = useState([]);
 const [serviceAppointments, setServiceAppointments] = useState([]);
 const [startDate, setStartDate] = useState("");
 const [endDate, setEndDate] = useState("");
+const [appointmentStatuses, setAppointmentStatuses] = useState([]);
 const downloadPDF = () => {
   const doc = new jsPDF();
 
@@ -140,6 +141,30 @@ if (serviceError) {
   setServiceAppointments(
     Object.entries(groupedServices).map(([name, count]) => ({
       name,
+      count,
+    }))
+  );
+}
+const { data: statusData, error: statusError } =
+  await supabase
+    .from("appointments")
+    .select("status");
+
+if (statusError) {
+  console.error("Appointment status error:", statusError.message);
+} else {
+  const groupedStatuses = {};
+
+  statusData.forEach((appointment) => {
+    const status = appointment.status || "pending";
+
+    groupedStatuses[status] =
+      (groupedStatuses[status] || 0) + 1;
+  });
+
+  setAppointmentStatuses(
+    Object.entries(groupedStatuses).map(([status, count]) => ({
+      status,
       count,
     }))
   );
@@ -300,6 +325,35 @@ if (loading) {
         </div>
       );
     })}
+    <h2>Appointment Status Statistics</h2>
+
+{appointmentStatuses.length > 0 ? (
+  <div className="daily-chart">
+    {appointmentStatuses.map((item) => {
+      const maxCount = Math.max(
+        ...appointmentStatuses.map((data) => data.count),
+        1
+      );
+
+      return (
+        <div className="daily-chart-column" key={item.status}>
+          <span>{item.count}</span>
+
+          <div
+            className="daily-chart-bar"
+            style={{
+              height: `${(item.count / maxCount) * 180}px`,
+            }}
+          />
+
+          <small>{item.status}</small>
+        </div>
+      );
+    })}
+  </div>
+) : (
+  <p>No appointment status data available.</p>
+)}
   </div>
 ) : (
   <p>No service appointment data available.</p>
