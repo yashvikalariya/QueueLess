@@ -17,6 +17,7 @@ const [startDate, setStartDate] = useState("");
 const [endDate, setEndDate] = useState("");
 const [appointmentStatuses, setAppointmentStatuses] = useState([]);
 const [tokenStatuses, setTokenStatuses] = useState([]);
+const [refreshKey, setRefreshKey] = useState(0);
 const downloadPDF = () => {
   const doc = new jsPDF();
 
@@ -205,13 +206,19 @@ if (tokenStatusError) {
   };
 
   fetchAnalytics();
-}, [startDate, endDate]);
+}, [startDate, endDate, refreshKey]);
 if (loading) {
   return <p>Loading analytics...</p>;
 }
   return (
     <div className="my-tokens-page">
       <h1>Admin Analytics Dashboard</h1>
+      <button
+  type="button"
+  onClick={() => setRefreshKey((prev) => prev + 1)}
+>
+  🔄 Refresh Analytics
+</button>
       <button
   type="button"
   onClick={downloadPDF}
