@@ -9,6 +9,8 @@ const [waitingTokens, setWaitingTokens] = useState(0);
 const [servingTokens, setServingTokens] = useState(0);
 const [loading, setLoading] = useState(true);
 const [dailyAppointments, setDailyAppointments] = useState([]);
+const [startDate, setStartDate] = useState("");
+const [endDate, setEndDate] = useState("");
 useEffect(() => {
   const fetchAnalytics = async () => {
     const [
@@ -24,11 +26,29 @@ useEffect(() => {
       supabase.from("tokens").select("*", { count: "exact", head: true }).eq("status", "waiting"),
       supabase.from("tokens").select("*", { count: "exact", head: true }).eq("status", "serving"),
     ]);
-const { data: appointmentDates, error } = await supabase
+let appointmentQuery = supabase
   .from("appointments")
-  .select("appointment_date")
-  .order("appointment_date", { ascending: true });
+  .select("appointment_date");
 
+if (startDate) {
+  appointmentQuery = appointmentQuery.gte(
+    "appointment_date",
+    startDate
+  );
+}
+
+
+if (endDate) {
+  appointmentQuery = appointmentQuery.lte(
+    "appointment_date",
+    endDate
+  );
+}
+
+const { data: appointmentDates, error } =
+  await appointmentQuery.order("appointment_date", {
+    ascending: true,
+  });
 if (error) {
   console.error("Daily appointments error:", error.message);
 } else {
@@ -57,14 +77,41 @@ if (error) {
   };
 
   fetchAnalytics();
-}, []);
+}, [startDate, endDate]);
 if (loading) {
   return <p>Loading analytics...</p>;
 }
   return (
     <div className="my-tokens-page">
       <h1>Admin Analytics Dashboard</h1>
+      <div className="date-filter">
+  <label>
+    Start Date:
+    <input
+      type="date"
+      value={startDate}
+      onChange={(e) => setStartDate(e.target.value)}
+    />
+  </label>
 
+  <label>
+    End Date:
+    <input
+      type="date"
+      value={endDate}
+      onChange={(e) => setEndDate(e.target.value)}
+    />
+  </label>
+</div>
+<button
+  type="button"
+  onClick={() => {
+    setStartDate("");
+    setEndDate("");
+  }}
+>
+  Clear Dates
+</button>
       <div className="admin-stats">
         <div className="stat-card">
 <h3>Total Appointments</h3>
