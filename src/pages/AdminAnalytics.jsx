@@ -18,6 +18,7 @@ const [endDate, setEndDate] = useState("");
 const [appointmentStatuses, setAppointmentStatuses] = useState([]);
 const [tokenStatuses, setTokenStatuses] = useState([]);
 const [refreshKey, setRefreshKey] = useState(0);
+const [lastUpdated, setLastUpdated] = useState(null);
 const downloadPDF = () => {
   const doc = new jsPDF();
 
@@ -343,8 +344,9 @@ if (tokenStatusError) {
     setCompletedTokens(completed.count || 0);
     setWaitingTokens(waiting.count || 0);
     setServingTokens(serving.count || 0);
-
+setLastUpdated(new Date());
     setLoading(false);
+
   };
 
   fetchAnalytics();
@@ -361,6 +363,11 @@ if (loading) {
 >
   🔄 Refresh Analytics
 </button>
+{lastUpdated && (
+  <p className="last-updated">
+    Last Updated: {lastUpdated.toLocaleString()}
+  </p>
+)}
       <button
   type="button"
   onClick={downloadPDF}
