@@ -67,6 +67,14 @@ const csvData = [
     item.status,
     item.count,
   ]),
+
+  [],
+["Daily Appointment Statistics"],
+["Date", "Appointments"],
+...dailyAppointments.map((item) => [
+  item.date,
+  item.count,
+]),
 ];
   const csvContent = csvData
     .map((row) => row.join(","))
@@ -82,6 +90,7 @@ const csvData = [
   link.click();
 
   URL.revokeObjectURL(link.href);
+  
 };
 useEffect(() => {
   const fetchAnalytics = async () => {
