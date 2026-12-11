@@ -45,6 +45,23 @@ serviceAppointments.forEach((item) => {
   doc.text(`${item.name}: ${item.count}`, 20, y);
   y += 8;
 });
+y += 5;
+
+doc.setFontSize(14);
+doc.text("Daily Appointment Statistics", 20, y);
+y += 10;
+
+doc.setFontSize(11);
+
+dailyAppointments.forEach((item) => {
+  if (y > 270) {
+    doc.addPage();
+    y = 20;
+  }
+
+  doc.text(`${item.date}: ${item.count} Appointments`, 20, y);
+  y += 8;
+});
   doc.save("QueueLess-Analytics-Report.pdf");
   
 };
