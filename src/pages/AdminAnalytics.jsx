@@ -30,9 +30,12 @@ const downloadPDF = () => {
   doc.text(`Completed Tokens: ${completedTokens}`, 20, 60);
   doc.text(`Waiting Tokens: ${waitingTokens}`, 20, 70);
   doc.text(`Serving Tokens: ${servingTokens}`, 20, 80);
-  doc.text(`Start Date: ${startDate || "All Dates"}`, 20, 95);
-doc.text(`End Date: ${endDate || "All Dates"}`, 20, 105);
+doc.setFontSize(12);
+doc.text("Report Date Range", 20, 95);
 
+doc.setFontSize(11);
+doc.text(`From: ${startDate || "All Dates"}`, 20, 105);
+doc.text(`To: ${endDate || "All Dates"}`, 20, 115);
 let y = 120;
 
 doc.setFontSize(14);
