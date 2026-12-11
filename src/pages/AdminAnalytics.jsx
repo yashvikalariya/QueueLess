@@ -90,6 +90,27 @@ monthlyAppointments.forEach((item) => {
   doc.text(`${item.month}: ${item.count} Appointments`, 20, y);
   y += 8;
 });
+const pageCount = doc.internal.getNumberOfPages();
+
+for (let i = 1; i <= pageCount; i++) {
+  doc.setPage(i);
+
+  const pageHeight = doc.internal.pageSize.height;
+  const pageWidth = doc.internal.pageSize.width;
+
+  doc.setFontSize(9);
+  doc.text(
+    "QueueLess - Analytics Report",
+    20,
+    pageHeight - 10
+  );
+
+  doc.text(
+    `Page ${i} of ${pageCount}`,
+    pageWidth - 40,
+    pageHeight - 10
+  );
+}
   doc.save("QueueLess-Analytics-Report.pdf");
   
 };
