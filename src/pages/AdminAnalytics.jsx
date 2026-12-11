@@ -37,15 +37,37 @@ doc.text(`End Date: ${endDate || "All Dates"}`, 20, 105);
   
 };
 const downloadCSV = () => {
-  const csvData = [
-    ["Analytics Report"],
-    ["Total Appointments", totalAppointments],
-    ["Total Tokens", totalTokens],
-    ["Completed Tokens", completedTokens],
-    ["Waiting Tokens", waitingTokens],
-    ["Serving Tokens", servingTokens],
-  ];
-
+const csvData = [
+  ["QueueLess Analytics Report"],
+  [],
+  ["Overview"],
+  ["Total Appointments", totalAppointments],
+  ["Total Tokens", totalTokens],
+  ["Completed Tokens", completedTokens],
+  ["Waiting Tokens", waitingTokens],
+  ["Serving Tokens", servingTokens],
+  [],
+  ["Service-wise Appointments"],
+  ["Service Name", "Appointments"],
+  ...serviceAppointments.map((item) => [
+    item.name,
+    item.count,
+  ]),
+  [],
+  ["Appointment Status Statistics"],
+  ["Status", "Count"],
+  ...appointmentStatuses.map((item) => [
+    item.status,
+    item.count,
+  ]),
+  [],
+  ["Token Status Statistics"],
+  ["Status", "Count"],
+  ...tokenStatuses.map((item) => [
+    item.status,
+    item.count,
+  ]),
+];
   const csvContent = csvData
     .map((row) => row.join(","))
     .join("\n");
