@@ -23,8 +23,10 @@ const downloadPDF = () => {
 
   doc.setFontSize(20);
   doc.text("QueueLess Analytics Report", 20, 20);
-  
+const generatedDate = new Date().toLocaleString();
 
+doc.setFontSize(10);
+doc.text(`Generated On: ${generatedDate}`, 20, 27);
   doc.setFontSize(12);
   doc.text(`Total Appointments: ${totalAppointments}`, 20, 40);
   doc.text(`Total Tokens: ${totalTokens}`, 20, 50);
