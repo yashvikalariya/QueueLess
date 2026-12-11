@@ -33,6 +33,18 @@ const downloadPDF = () => {
   doc.text(`Start Date: ${startDate || "All Dates"}`, 20, 95);
 doc.text(`End Date: ${endDate || "All Dates"}`, 20, 105);
 
+let y = 120;
+
+doc.setFontSize(14);
+doc.text("Service-wise Appointments", 20, y);
+y += 10;
+
+doc.setFontSize(11);
+
+serviceAppointments.forEach((item) => {
+  doc.text(`${item.name}: ${item.count}`, 20, y);
+  y += 8;
+});
   doc.save("QueueLess-Analytics-Report.pdf");
   
 };
