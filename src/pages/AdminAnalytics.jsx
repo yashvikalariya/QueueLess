@@ -23,6 +23,7 @@ const downloadPDF = () => {
 
   doc.setFontSize(20);
   doc.text("QueueLess Analytics Report", 20, 20);
+  
 
   doc.setFontSize(12);
   doc.text(`Total Appointments: ${totalAppointments}`, 20, 40);
