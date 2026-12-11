@@ -75,6 +75,14 @@ const csvData = [
   item.date,
   item.count,
 ]),
+
+[],
+["Monthly Appointment Statistics"],
+["Month", "Appointments"],
+...monthlyAppointments.map((item) => [
+  item.month,
+  item.count,
+]),
 ];
   const csvContent = csvData
     .map((row) => row.join(","))
