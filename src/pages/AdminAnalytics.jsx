@@ -177,7 +177,6 @@ function AdminAnalytics() {
 
   useEffect(() => {
     const fetchAnalytics = async () => {
-      setLoading(true);
 
       try {
         const [
@@ -391,7 +390,7 @@ function AdminAnalytics() {
   return (
     <div className="my-tokens-page">
       <h1>Admin Analytics Dashboard</h1>
-
+{loading && <p>Updating analytics...</p>}
       <button
         type="button"
         onClick={() => setRefreshKey((prev) => prev + 1)}
