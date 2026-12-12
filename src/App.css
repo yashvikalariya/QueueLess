@@ -983,3 +983,12 @@
   font-weight: 600;
   text-align: right;
 }
+.analytics-card h3 {
+  color: #134e4a;
+}
+
+.analytics-card p {
+  color: #0d9488;
+  font-size: 26px;
+  font-weight: 700;
+}

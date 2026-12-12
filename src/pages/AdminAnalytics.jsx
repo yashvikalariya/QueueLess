@@ -290,6 +290,15 @@ if (serviceError) {
     }))
   );
 }
+const revenue = (serviceData || []).reduce((total, appointment) => {
+  const service = services.find(
+    (item) => String(item.id) === String(appointment.service_id)
+  );
+
+  return total + (Number(service?.price) || 0);
+}, 0);
+
+setTotalRevenue(revenue);
 const { data: statusData, error: statusError } =
   await supabase
     .from("appointments")
