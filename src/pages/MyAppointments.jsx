@@ -47,25 +47,49 @@ function MyAppointments() {
       {appointments.length === 0 && !message ? (
         <p>No appointments found.</p>
       ) : (
-        appointments.map((item) => (
-          <div className="appointment-card" key={item.id}>
-            <h3>Appointment #{item.id}</h3>
-            <p>
-  Service: {
-    services.find(
-      (service) => Number(service.id) === Number(item.service_id)
-    )?.name || "Unknown Service"
-  }
-</p>
-            <p>Date: {item.appointment_date}</p>
-            <p>Time: {item.appointment_time}</p>
-            <p>
-  Status: <span className={`status-badge ${item.status}`}>
-    {item.status}
-  </span>
-</p>
-          </div>
-        ))
+        appointments.map((item) => {
+          const mainService = services.find(
+            (service) =>
+              Number(service.id) === Number(item.service_id)
+          );
+
+          const selectedSubService =
+            mainService?.subServices?.find(
+              (sub) =>
+                Number(sub.id) === Number(item.sub_service_id)
+            );
+
+          return (
+            <div className="appointment-card" key={item.id}>
+              <h3>Appointment #{item.id}</h3>
+
+              <p>
+                Main Service: {mainService?.name || "Unknown Service"}
+              </p>
+
+              <p>
+                Sub-Service: {selectedSubService?.name || "Not available"}
+              </p>
+
+              {selectedSubService && (
+                <>
+                  <p>Duration: {selectedSubService.duration} minutes</p>
+                  <p>Price: ₹{selectedSubService.price}</p>
+                </>
+              )}
+
+              <p>Date: {item.appointment_date}</p>
+              <p>Time: {item.appointment_time}</p>
+
+              <p>
+                Status:{" "}
+                <span className={`status-badge ${item.status}`}>
+                  {item.status}
+                </span>
+              </p>
+            </div>
+          );
+        })
       )}
     </div>
   );

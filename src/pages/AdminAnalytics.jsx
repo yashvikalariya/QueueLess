@@ -265,41 +265,54 @@ function AdminAnalytics() {
         );
 
         const { data: serviceData, error: serviceError } = await supabase
-          .from("appointments")
-          .select("service_id");
+        .from("appointments")
+        .select("service_id, sub_service_id");
 
         if (serviceError) throw serviceError;
 
-        const groupedServices = {};
+const groupedServices = {};
 
-        (serviceData || []).forEach((appointment) => {
-          const service = services.find(
-            (item) => String(item.id) === String(appointment.service_id)
-          );
+(serviceData || []).forEach((appointment) => {
+  const service = services.find(
+    (item) => String(item.id) === String(appointment.service_id)
+  );
 
-          const serviceName = service?.name || "Unknown Service";
+  const subService = service?.subServices?.find(
+    (sub) => String(sub.id) === String(appointment.sub_service_id)
+  );
 
-          groupedServices[serviceName] =
-            (groupedServices[serviceName] || 0) + 1;
-        });
+  const serviceName = subService
+    ? `${service.name} - ${subService.name}`
+    : service?.name || "Unknown Service";
 
-        setServiceAppointments(
-          Object.entries(groupedServices).map(([name, count]) => ({
-            name,
-            count,
-          }))
-        );
+  groupedServices[serviceName] =
+    (groupedServices[serviceName] || 0) + 1;
+});
 
-        const revenue = (serviceData || []).reduce((total, appointment) => {
-          const service = services.find(
-            (item) => String(item.id) === String(appointment.service_id)
-          );
+setServiceAppointments(
+  Object.entries(groupedServices).map(([name, count]) => ({
+    name,
+    count,
+  }))
+);
 
-          return total + (Number(service?.price) || 0);
-        }, 0);
+const revenue = (serviceData || []).reduce((total, appointment) => {
+  const service = services.find(
+    (item) => String(item.id) === String(appointment.service_id)
+  );
 
-        setTotalRevenue(revenue);
+  const subService = service?.subServices?.find(
+    (sub) => String(sub.id) === String(appointment.sub_service_id)
+  );
 
+  const price = subService
+    ? Number(subService.price)
+    : Number(service?.price) || 0;
+
+  return total + (price || 0);
+}, 0);
+
+setTotalRevenue(revenue);
         const { data: statusData, error: statusError } = await supabase
           .from("appointments")
           .select("status");

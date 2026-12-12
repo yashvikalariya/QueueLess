@@ -1,15 +1,36 @@
+
 const services = [
-{
-  id: 1,
-  businessId: 101,
-  name: "Doctor Appointment",
-  businessName: "City Care Hospital",
-  category: "Healthcare",
-  duration: "15 minutes",
-  hours: "9:00 AM - 5:00 PM",
-  price: 200,
-  description: "Book an appointment with a doctor."
-},
+  {
+    id: 1,
+    businessId: 101,
+    name: "Doctor Appointment",
+    businessName: "City Care Hospital",
+    category: "Healthcare",
+    duration: "15 minutes",
+    hours: "9:00 AM - 5:00 PM",
+    price: 200,
+    description: "Book an appointment with a doctor.",
+    subServices: [
+      {
+        id: 1011,
+        name: "General Checkup",
+        duration: "15 minutes",
+        price: 200,
+      },
+      {
+        id: 1012,
+        name: "Dental Checkup",
+        duration: "30 minutes",
+        price: 300,
+      },
+      {
+        id: 1013,
+        name: "Eye Checkup",
+        duration: "20 minutes",
+        price: 250,
+      },
+    ],
+  },
   {
     id: 2,
     businessId: 102,
@@ -19,7 +40,39 @@ const services = [
     duration: "30 minutes",
     hours: "10:00 AM - 5:00 PM",
     price: 300,
-    description: "Book your salon service easily."
+    description: "Book your salon service easily.",
+    subServices: [
+      {
+        id: 1021,
+        name: "Facial",
+        duration: "45 minutes",
+        price: 500,
+      },
+      {
+        id: 1022,
+        name: "Hair Cut",
+        duration: "30 minutes",
+        price: 200,
+      },
+      {
+        id: 1023,
+        name: "Hair Coloring",
+        duration: "90 minutes",
+        price: 1000,
+      },
+      {
+        id: 1024,
+        name: "Manicure",
+        duration: "30 minutes",
+        price: 300,
+      },
+      {
+        id: 1025,
+        name: "Pedicure",
+        duration: "45 minutes",
+        price: 400,
+      },
+    ],
   },
   {
     id: 3,
@@ -30,7 +83,27 @@ const services = [
     duration: "20 minutes",
     hours: "11:00 AM - 4:00 PM",
     price: 0,
-    description: "Get a token for banking services."
+    description: "Get a token for banking services.",
+    subServices: [
+      {
+        id: 1031,
+        name: "Account Opening",
+        duration: "30 minutes",
+        price: 0,
+      },
+      {
+        id: 1032,
+        name: "Cash Deposit",
+        duration: "15 minutes",
+        price: 0,
+      },
+      {
+        id: 1033,
+        name: "Cash Withdrawal",
+        duration: "15 minutes",
+        price: 0,
+      },
+    ],
   },
   {
     id: 4,
@@ -41,8 +114,28 @@ const services = [
     duration: "45 minutes",
     hours: "9:00 AM - 5:00 PM",
     price: 500,
-    description: "Book your vehicle servicing appointment."
-  }
+    description: "Book your vehicle servicing appointment.",
+    subServices: [
+      {
+        id: 1041,
+        name: "Vehicle Washing",
+        duration: "30 minutes",
+        price: 200,
+      },
+      {
+        id: 1042,
+        name: "Oil Change",
+        duration: "30 minutes",
+        price: 500,
+      },
+      {
+        id: 1043,
+        name: "General Service",
+        duration: "90 minutes",
+        price: 1500,
+      },
+    ],
+  },
 ];
 
 export default services;

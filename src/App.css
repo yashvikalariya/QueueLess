@@ -1133,3 +1133,51 @@
     min-height: 210px;
   }
 }
+
+/* Step 94 - Sub Services */
+
+.subservice-toggle-btn {
+  background: #134e4a;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 7px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.subservice-toggle-btn:hover {
+  background: #0d9488;
+}
+
+.subservice-container {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f0fdfa;
+  border-radius: 10px;
+  border: 1px solid #ccfbf1;
+}
+
+.subservice-container h4 {
+  color: #134e4a;
+  margin-bottom: 15px;
+}
+
+.subservice-card {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border-left: 4px solid #0d9488;
+}
+
+.subservice-card h5 {
+  color: #0d9488;
+  margin-bottom: 8px;
+}
+
+.subservice-card p {
+  font-size: 14px;
+  margin: 5px 0;
+}

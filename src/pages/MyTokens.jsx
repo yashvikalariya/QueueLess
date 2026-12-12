@@ -23,55 +23,59 @@ function MyTokens() {
       }
 
       const { data, error } = await supabase
-  .from("tokens")
-  .select(`
-    *,
-    appointments (
-      service_id,
-      appointment_date,
-      appointment_time
-    )
-  `)
-  .order("created_at", { ascending: false });
+        .from("tokens")
+        .select(`
+          *,
+          appointments (
+            service_id,
+            sub_service_id,
+            appointment_date,
+            appointment_time
+          )
+        `)
+        .order("created_at", { ascending: false });
 
-if (error) {
-  setMessage(error.message);
-} else {
-  setTokens(data || []);
+      if (error) {
+        setMessage(error.message);
+      } else {
+        setTokens(data || []);
 
-  const { data: positions, error: positionError } =
-    await supabase.rpc("get_my_queue_positions");
+        const { data: positions, error: positionError } =
+          await supabase.rpc("get_my_queue_positions");
 
-  if (positionError) {
-    console.error(positionError.message);
-  } else {
-    setQueuePositions(positions || []);
-  }
-}
+        if (positionError) {
+          console.error(positionError.message);
+        } else {
+          setQueuePositions(positions || []);
+        }
+      }
+
       setLoading(false);
     };
 
     getTokens();
+
     const channel = supabase
-  .channel("tokens-realtime")
-  .on(
-    "postgres_changes",
-    {
-      event: "*",
-      schema: "public",
-      table: "tokens",
-    },
-    (payload) => {
-  console.log("Realtime Event Received:", payload);
-  getTokens();
-}
-  )
-.subscribe((status) => {
-  console.log("Realtime Status:", status);
-});
-return () => {
-  supabase.removeChannel(channel);
-};
+      .channel("tokens-realtime")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "tokens",
+        },
+        (payload) => {
+          console.log("Realtime Event Received:", payload);
+          getTokens();
+        }
+      )
+      .subscribe((status) => {
+        console.log("Realtime Status:", status);
+      });
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   if (loading) return <p>Loading tokens...</p>;
@@ -85,53 +89,74 @@ return () => {
       {tokens.length === 0 && !message ? (
         <p>No tokens found.</p>
       ) : (
-        tokens.map((token) => (
-          <div className="token-card" key={token.id}>
-            <h2>{token.token_number}</h2>
-            <p>
-  Service: {
-    services.find(
-      (service) =>
-        service.id === token.appointments?.service_id
-    )?.name || "Unknown Service"
-  }
-</p>
+        tokens.map((token) => {
+          const appointment = token.appointments;
 
-<p>
-  Appointment Date: {token.appointments?.appointment_date || "N/A"}
-</p>
+          const mainService = services.find(
+            (service) =>
+              Number(service.id) === Number(appointment?.service_id)
+          );
 
-<p>
-  Appointment Time: {token.appointments?.appointment_time || "N/A"}
-</p>
+          const selectedSubService =
+            mainService?.subServices?.find(
+              (sub) =>
+                Number(sub.id) === Number(appointment?.sub_service_id)
+            );
 
-<p>
-  Status:{" "}
-  <span className={`token-status ${token.status}`}>
-    {token.status}
-  </span>
-</p>
-{token.status === "waiting" && (
-  <>
-    <p>
-      Queue Position: {
-        queuePositions.find(
-          (position) => position.token_id === token.id
-        )?.queue_position ?? "Calculating..."
-      }
-    </p>
+          const queueInfo = queuePositions.find(
+            (position) => position.token_id === token.id
+          );
 
-    <p>
-      People Ahead: {
-        queuePositions.find(
-          (position) => position.token_id === token.id
-        )?.people_ahead ?? "Calculating..."
-      }
-    </p>
-  </>
-)}
-          </div>
-        ))
+          return (
+            <div className="token-card" key={token.id}>
+              <h2>{token.token_number}</h2>
+
+              <p>
+                Main Service: {mainService?.name || "Unknown Service"}
+              </p>
+
+              <p>
+                Sub-Service: {selectedSubService?.name || "Not available"}
+              </p>
+
+              {selectedSubService && (
+                <>
+                  <p>Duration: {selectedSubService.duration} minutes</p>
+                  <p>Price: ₹{selectedSubService.price}</p>
+                </>
+              )}
+
+              <p>
+                Appointment Date: {appointment?.appointment_date || "N/A"}
+              </p>
+
+              <p>
+                Appointment Time: {appointment?.appointment_time || "N/A"}
+              </p>
+
+              <p>
+                Status:{" "}
+                <span className={`token-status ${token.status}`}>
+                  {token.status}
+                </span>
+              </p>
+
+              {token.status === "waiting" && (
+                <>
+                  <p>
+                    Queue Position:{" "}
+                    {queueInfo?.queue_position ?? "Calculating..."}
+                  </p>
+
+                  <p>
+                    People Ahead:{" "}
+                    {queueInfo?.people_ahead ?? "Calculating..."}
+                  </p>
+                </>
+              )}
+            </div>
+          );
+        })
       )}
     </div>
   );
